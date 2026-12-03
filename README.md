@@ -8,11 +8,11 @@ Sistem berbasis shell script untuk memvalidasi sumber data, membuat arsip backup
 
 | No. | Anggota | Pekerjaan | Branch | Status |
 |:---:|---|---|---|:---:|
-| 1 | Adiva Mayyadah Putri Praset | Validasi sumber dan parameter | `feature/validasi-sumber` | Selesai |
-| 2 | Ahmad Nafis Ridho | Pembuatan arsip backup | `feature/backup-arsip` | Selesai |
-| 3 | Khansa | Verifikasi integritas data | `feature/verifikasi-integritas` | Selesai |
-| 4 | Muhammad Naufal Ghani | Pemulihan data (restore) | `feature/restore-data` | Selesai |
-| 5 | Rania Lionar | Lock, log, laporan, dan Docker | `feature/lock-log-docker` | Selesai |
+| 1 | Adiva Mayyadah Putri Praset | Validasi sumber dan parameter | `feat/validasi` | Progres |
+| 2 | Ahmad Nafis Ridho | Pembuatan arsip backup | `fitur/arsip` | Progres |
+| 3 | Khansa | Verifikasi integritas data | `fitur/verify``docs/khansa-verification` | Progres |
+| 4 | Muhammad Naufal Ghani | Pemulihan data (restore) | `fitur/restore` `docs/kerangka-analisis-naufal` | Progres |
+| 5 | Rania Lionar | Lock, log, laporan, dan Docker | `feature/backup-log-lock` | Progres |
 
 Keterangan:
 - Branch menunjukkan branch Git yang digunakan untuk mengerjakan tugas.
