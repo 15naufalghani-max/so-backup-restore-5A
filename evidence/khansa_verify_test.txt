@@ -1,20 +1,17 @@
-======================================
-PENGUJIAN VERIFIKASI SHA-256 - KHANSA
-======================================
+PENGUJIAN POSITIF - Checksum cocok
 
-== (+) Checksum cocok, harapan exit 0
-Archive: /tmp/tmp.zeT2Xh64Wq/archive.tar.gz
-Expected SHA-256: 77074c1a4b55609af00300cdeb82f40f9b17d6a7e94f29aa337938d3a3c5370b
-Actual SHA-256:   77074c1a4b55609af00300cdeb82f40f9b17d6a7e94f29aa337938d3a3c5370b
-SUCCESS: Archive integrity verified.
-RESULT: OK
-Exit: 0
+Arsip: /tmp/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+BERHASIL: Integritas arsip telah diverifikasi.
+HASIL: OK
+Exit code: 0
 
-== (-) Checksum berbeda, harapan exit 4
-Archive: /tmp/tmp.zeT2Xh64Wq/archive.tar.gz
-Expected SHA-256: 77074c1a4b55609af00300cdeb82f40f9b17d6a7e94f29aa337938d3a3c5370b
-Actual SHA-256:   2f6c95e44a19f778bbf9d2a06fedb62b0a4c1b7ed3c5b37b431168e7c9d19b35
-RESULT: FAILED
-Exit: 4
+PENGUJIAN NEGATIF - Checksum berbeda
 
-SEMUA PENGUJIAN BERHASIL
+Arsip: /tmp/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          6adbffc8e289a348994eb2dd84bf691fd5a4868ee42c3c06697a00f575b83197
+ERROR: Verifikasi integritas arsip gagal!
+HASIL: GAGAL
+Exit code: 4
