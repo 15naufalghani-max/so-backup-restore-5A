@@ -45,6 +45,20 @@ done
 jalankan TC-R5a 2 "$R" "$OUT/tidak_ada.tar.gz" "$OUT/r5"
 jalankan TC-R5b 2 "$R"
 
+# TC-R7: arsip berisi path absolut ditolak oleh pemeriksaan isi (checksum-nya sendiri cocok)
+jalankan TC-R7 5 "$R" "$FIX/bahaya_pathabsolut.tar.gz" "$OUT/TC-R7"
+if grep -q "path berbahaya" "$OUT/stderr.txt" && kosong "$OUT/TC-R7"; then lulus "TC-R7 ditolak karena path berbahaya, tujuan bersih"
+else gagal "TC-R7 ditolak bukan karena path berbahaya atau ada sisa"; fi
+
+# TC-R8: integrasi nyata, arsip dibuat oleh archive.sh (milik Nafis) lalu dipulihkan
+S="$OUT/sumber_r8"; mkdir -p "$S/isi uji/sub" "$S/arsip"
+printf 'A\n' > "$S/isi uji/a b.txt"; printf 'B\n' > "$S/isi uji/sub/c.txt"
+arc=$(bash "$REPO_DIR/scripts/archive.sh" "$S/isi uji" "$S/arsip" 2>/dev/null | tail -n1)
+jalankan TC-R8 0 "$R" "$arc" "$OUT/r8"
+final=$(cat "$OUT/stdout.txt")
+if diff -r "$S/isi uji" "$final/isi uji" >/dev/null 2>&1; then lulus "TC-R8 hasil restore dari arsip archive.sh identik dengan sumber"
+else gagal "TC-R8 hasil restore dari arsip archive.sh berbeda dari sumber"; fi
+
 # TC-R6: tujuan tidak dapat ditulis (butuh akun non-root)
 if [ "$(id -u)" -eq 0 ]; then
   echo "LEWATI TC-R6 (root selalu bisa menulis; jalankan sebagai akun biasa)"; skip=$((skip+1))
