@@ -7,7 +7,7 @@
 * **Pilihan Proyek:** 5A — Sistem Otomasi Backup dan Pemulihan Data Linux
 
 ## 2. Asal Proyek
-* **Repository Utama Kelompok:** `<isi-tautan-repo-utama-kelompok>`
+* **Repository Utama Kelompok:** `[https://github.com/adivamayy/so-backup-restore-5A]`
 * **Anggota Kelompok:**
   1. Adiva Mayyadah Putri Praset — Validasi sumber dan parameter
   2. Ahmad Nafis Ridho — Pembuatan arsip backup
@@ -25,8 +25,8 @@ Bertanggung jawab penuh atas perancangan, implementasi, pengujian otomatis, dan 
 ## 4. Bukti Kontribusi Git
 * **Branch Kerja:** `fitur/restore`, `docs/kerangka-analisis-naufal`
 * **Pull Request / Commit Acuan di Repo Utama:**
-  * PR #3 — Implementasi awal `scripts/restore.sh` dan skrip *fixture* (`<tautan-PR-atau-commit>`)
-  * PR #8 — Penambahan variasi arsip korup dan pengujian otomatis TC-R1..R8 (`<tautan-PR-atau-commit>`)
+  * PR #3 — Implementasi awal `scripts/restore.sh` dan skrip *fixture* (`https://github.com/adivamayy/so-backup-restore-5A/pull/3`)
+  * PR #8 — Penambahan variasi arsip korup dan pengujian otomatis TC-R1..R8 (`https://github.com/adivamayy/so-backup-restore-5A/pull/8`)
 * **Berkas Terkait:** `scripts/restore.sh`, `tests/make_fixtures_restore.sh`, `tests/test_restore.sh`, `evidence/restore_uji.txt`, `docs/analisis-naufal.md`
 
 ## 5. Skenario Individu (Positif & Negatif)
