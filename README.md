@@ -4,15 +4,20 @@
 
 Sistem berbasis shell script untuk memvalidasi sumber data, membuat arsip backup, memverifikasi integritasnya, dan memulihkannya kembali. Dilengkapi pengamanan lewat lock (`flock`), pengaturan permission, dan pengujian dengan Docker.
 
-## Anggota dan Pembagian Tugas
+## Matriks Pemetaan Pekerjaan Git
 
-| Anggota | Bagian | 
-|---|---|
-| Adiva Mayyadah Putri Praset | Validasi sumber dan parameter |
-| Ahmad Nafis Ridho | Pembuatan arsip `.tar.gz` bertimestamp |
-| Khansa | Verifikasi integritas dengan `sha256sum` |
-| Muhammad Naufal Ghani | Pemulihan data (restore) |
-| Rania Lionar | Lock `flock`, log, laporan, dan Docker |
+| No. | Anggota | Pekerjaan | Branch | Status |
+|:---:|---|---|---|:---:|
+| 1 | Adiva Mayyadah Putri Praset | Validasi sumber dan parameter | `feat/validasi` | Progres |
+| 2 | Ahmad Nafis Ridho | Pembuatan arsip backup | `fitur/arsip` | Progres |
+| 3 | Khansa | Verifikasi integritas data | `fitur/verify``docs/khansa-verification` | Progres |
+| 4 | Muhammad Naufal Ghani | Pemulihan data (restore) | `fitur/restore` `docs/kerangka-analisis-naufal` | Progres |
+| 5 | Rania Lionar | Lock, log, laporan, dan Docker | `feature/backup-log-lock` | Progres |
+
+Keterangan:
+- Branch menunjukkan branch Git yang digunakan untuk mengerjakan tugas.
+- Status menunjukkan perkembangan pekerjaan setiap anggota.
+- Perubahan dari setiap branch diintegrasikan ke branch utama (`main`) melalui pull request.
 
 ## Lingkungan
 
@@ -40,16 +45,12 @@ Sistem berbasis shell script untuk memvalidasi sumber data, membuat arsip backup
 ```bash
 # 1. Beri izin eksekusi (sekali saja)
 chmod +x scripts/*.sh
-
 # 2. Validasi direktori sumber
 ./scripts/validate.sh <direktori_sumber>
-
 # 3. Buat backup
 ./scripts/backup.sh <direktori_sumber> <direktori_tujuan>
-
 # 4. Verifikasi integritas arsip
 ./scripts/verify.sh <file_arsip.tar.gz>
-
 # 5. Restore ke direktori uji
 ./scripts/restore.sh <file_arsip.tar.gz> <direktori_restore>
 ```

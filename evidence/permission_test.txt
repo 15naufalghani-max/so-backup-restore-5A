@@ -1,0 +1,79 @@
+PENGUJIAN BACKUP ACCESS RESTRICTIONS
+
+
+1. KONFIGURASI
+Group: backup-access
+Operator: backupuser
+Reader: backupreader
+Outsider: outsider
+
+Directory permission:
+drwxr-x--- (750)
+Owner: backupuser
+Group: backup-access
+
+File permission:
+-rw-r----- (640)
+Owner: backupuser
+Group: backup-access
+
+2. HASIL PENGUJIAN BACA
+
+backupuser:
+Berhasil membaca file.
+Exit status: 0
+Result: PASS
+
+backupreader:
+Berhasil membaca file.
+Exit status: 0
+Result: PASS
+
+outsider:
+Permission denied.
+Exit status: 1
+Result: PASS
+
+3. HASIL PENGUJIAN TULIS
+
+backupuser:
+Berhasil menambahkan isi file.
+Exit status: 0
+Result: PASS
+
+backupreader:
+Permission denied saat menulis.
+Exit status: 1
+Result: PASS
+
+outsider:
+Permission denied saat membaca file.
+Exit status: 1
+Result: PASS
+
+4. KESIMPULAN
+Pengaturan permission berhasil membatasi akses berdasarkan
+kepemilikan file dan keanggotaan group.
+
+Operator dapat membaca dan menulis, reader hanya dapat
+membaca, sedangkan outsider tidak dapat mengakses file.
+
+Seluruh pengujian menghasilkan status sesuai harapan.
+
+5. HASIL PENGUJIAN OTOMATIS
+
+File pengujian: tests/test_permissions.sh
+
+backupuser can read: PASS
+backupreader can read: PASS
+outsider cannot read: PASS
+backupuser can write: PASS
+backupreader cannot write: PASS
+outsider cannot read: PASS
+
+Total tests: 6
+Passed: 6
+Failed: 0
+
+Final result: ALL TESTS PASSED
+Exit status: 0

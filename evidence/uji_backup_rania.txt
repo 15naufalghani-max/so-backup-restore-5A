@@ -1,0 +1,87 @@
+BUKTI PENGUJIAN BACKUP - RANIA
+Tanggal: 10 Desember 2026
+Branch: feat/rania-cp4-integration
+
+DIREKTORI PENGUJIAN
+Sumber  : /tmp/rania_cp4_test/source
+Tujuan  : /tmp/rania_cp4_test/archives
+File uji : source/contoh.txt
+
+1. PENGUJIAN BACKUP BERHASIL
+Perintah backup berhasil dijalankan.
+- Lock berhasil didapat.
+- Direktori sumber dinyatakan valid.
+- Arsip berhasil dibuat.
+- File checksum berhasil dibuat.
+- Laporan berhasil dibuat.
+- Status verifikasi: VALID.
+- Exit code: 0.
+
+Arsip:
+backup_20261210_002152.tar.gz
+
+Isi arsip:
+source/
+source/contoh.txt
+
+Pemeriksaan checksum:
+backup_20261210_002152.tar.gz: OK
+
+2. PENGUJIAN SUMBER TIDAK DITEMUKAN
+Sumber: /tmp/rania_cp4_test/tidak_ada
+Hasil: Validasi direktori sumber gagal.
+Exit code: 2.
+
+3. PENGUJIAN TUJUAN TIDAK VALID
+Tujuan: /tmp/rania_cp4_test/tujuan_file
+Kondisi: Tujuan berupa file, bukan direktori.
+Hasil: Gagal membuat direktori tujuan.
+Exit code: 3.
+
+4. PENGUJIAN PARAMETER KOSONG
+Perintah: ./scripts/backup.sh
+Hasil: Pesan penggunaan ditampilkan.
+Exit code: 1.
+
+5. PENGUJIAN CHECKSUM RUSAK
+Arsip salinan dimodifikasi dengan menambahkan data.
+Hasil verifikasi: TIDAK VALID / GAGAL.
+Laporan tetap berhasil dibuat.
+Exit code: 4.
+
+6. PENGUJIAN BACKUP BERSAMAAN
+Lock file:
+ /tmp/rania_cp4_test/concurrent.lock
+
+Proses pertama:
+- Menggunakan BACKUP_TEST_DELAY=15.
+- Lock berhasil didapat.
+- Backup berhasil diselesaikan.
+- Exit code: 0.
+
+Proses kedua:
+- Dijalankan ketika proses pertama masih memegang lock.
+- Ditolak dengan pesan: Backup lain sedang berjalan.
+- Exit code: 6.
+
+KESIMPULAN
+Pengujian backup, validasi sumber, validasi tujuan,
+parameter, integritas checksum, dan penguncian proses
+berjalan sesuai exit code yang diharapkan.
+
+Catatan:
+Pengujian konkurensi awal belum valid karena proses
+pertama selesai sebelum proses kedua dijalankan.
+Pengujian ulang menggunakan jeda 15 detik berhasil.
+
+6. PENGUJIAN DIREKTORI SUMBER DAN TUJUAN YANG SAMA
+Tanggal: 10 Desember 2026
+Sumber: /tmp/rania_cp4_test/source
+Tujuan: /tmp/rania_cp4_test/source
+Hasil:
+- Direktori sumber berhasil divalidasi.
+- Sistem mendeteksi direktori tujuan sama dengan sumber.
+- Proses backup dihentikan sebelum pembuatan arsip.
+- Pesan: Direktori tujuan tidak boleh sama dengan atau berada di dalam sumber.
+- Exit code: 3
+Status: PASS

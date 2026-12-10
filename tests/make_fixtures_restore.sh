@@ -45,6 +45,10 @@ old_hash=$(cut -d' ' -f1 valid.tar.gz.sha256)
 printf '%s  %s\n' "$old_hash" "rusak_checksum_lama.tar.gz" > rusak_checksum_lama.tar.gz.sha256
 sha256sum rusak_checksum_baru.tar.gz > rusak_checksum_baru.tar.gz.sha256 || die "gagal checksum baru"
 
+# TC-R7: arsip berisi path absolut (disimpan dengan -P), checksum cocok
+tar -czPf bahaya_pathabsolut.tar.gz "$SRC/kosong.txt" || die "gagal membuat bahaya_pathabsolut"
+sha256sum bahaya_pathabsolut.tar.gz > bahaya_pathabsolut.tar.gz.sha256 || die "gagal checksum bahaya"
+
 # --- Tahap D: periksa bahwa fixture memang seperti yang diklaim ------------
 sha256sum --status -c valid.tar.gz.sha256 \
   || die "valid.tar.gz seharusnya LOLOS checksum"
@@ -58,6 +62,8 @@ sha256sum --status -c rusak_checksum_baru.tar.gz.sha256 \
 if tar -tzf rusak_checksum_baru.tar.gz >/dev/null 2>&1; then
   die "rusak_checksum_baru seharusnya GAGAL dibaca tar"
 fi
+sha256sum --status -c bahaya_pathabsolut.tar.gz.sha256 \
+  || die "bahaya_pathabsolut seharusnya LOLOS checksum (yang menolak harus pemeriksaan path)"
 [ ! -e tanpa_checksum.tar.gz.sha256 ] || die "tanpa_checksum seharusnya TIDAK punya .sha256"
 
 info "semua fixture diperiksa dan sesuai rancangan:"

@@ -1,47 +1,41 @@
-
 #!/usr/bin/env bash
 
 cd "$(dirname "$0")/.." || exit 1
 
 S="scripts/verify.sh"
-T=$(mktemp -d)
+T=$(mktemp -d) || exit 1
 
 trap 'rm -rf "$T"' EXIT
 
-echo "Isi arsip untuk pengujian SHA-256" > "$T/archive.tar.gz"
+ARSIP="$T/arsip-positif.tar.gz"
+CHECKSUM="$T/arsip-positif.tar.gz.sha256"
 
-sha256sum "$T/archive.tar.gz" > "$T/archive.tar.gz.sha256"
+# PENGUJIAN POSITIF
+echo "arsip untuk pengujian" > "$ARSIP"
+sha256sum "$ARSIP" > "$CHECKSUM"
 
-echo "======================================"
-echo "PENGUJIAN VERIFIKASI SHA-256 - KHANSA"
-echo "======================================"
-
-echo
-echo "== (+) Checksum cocok, harapan exit 0"
-
-"$S" "$T/archive.tar.gz" "$T/archive.tar.gz.sha256"
+"$S" "$ARSIP"
 STATUS=$?
-echo "Exit: $STATUS"
 
 if [ "$STATUS" -ne 0 ]; then
-    echo "PENGUJIAN POSITIF: GAGAL"
+    echo "PENGUJIAN POSITIF: GAGAL (exit $STATUS)"
     exit 1
 fi
 
-echo
-echo "== (-) Checksum berbeda, harapan exit 4"
+echo "PENGUJIAN POSITIF: LULUS (exit $STATUS)"
 
-echo "Isi arsip diubah" >> "$T/archive.tar.gz"
+# PENGUJIAN NEGATIF
+echo "arsip sudah diubah" > "$ARSIP"
 
-"$S" "$T/archive.tar.gz" "$T/archive.tar.gz.sha256"
+"$S" "$ARSIP"
 STATUS=$?
-echo "Exit: $STATUS"
 
 if [ "$STATUS" -ne 4 ]; then
-    echo "PENGUJIAN NEGATIF: GAGAL"
+    echo "PENGUJIAN NEGATIF: GAGAL (exit $STATUS)"
     exit 1
 fi
 
-echo
+echo "PENGUJIAN NEGATIF: LULUS (exit $STATUS)"
+
 echo "SEMUA PENGUJIAN BERHASIL"
 exit 0

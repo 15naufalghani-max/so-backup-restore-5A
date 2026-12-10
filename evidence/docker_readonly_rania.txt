@@ -1,14 +1,44 @@
 ======================================
 BUKTI PENGUJIAN DOCKER READ-ONLY
 Nama: Rania Lionar
+Tanggal: 10 Desember 2026
 ======================================
 
-[1] Pengujian membaca file
-Pengujian Docker Read-Only - Rania Lionar
+IMAGE
+Image: alpine:3.22
+Image ID: sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 
-[2] Pengujian menulis ke file readonly
-sh: can't create /data/laporan.txt: Read-only file system
-Exit code penulisan: 1
-Checksum sebelum: a540c7f6ac4d0cc2faff99e6ac614e81840b82692c4fde0735417540b7be50fb
-Checksum sesudah: a540c7f6ac4d0cc2faff99e6ac614e81840b82692c4fde0735417540b7be50fb
-Status integritas: TIDAK BERUBAH
+FILE YANG DIUJI
+File: output/laporan.txt
+Sumber: hasil aktual scripts/backup.sh dan scripts/report.sh
+
+[1] PENGUJIAN READ-ONLY
+Mount:
+-v output/laporan.txt:/data/laporan.txt:ro
+
+Hasil:
+- Container berhasil membaca laporan.
+- Percobaan menulis ditolak.
+- Error: Read-only file system
+- Exit code penulisan: 1
+- Checksum sebelum: 1f1af4f04a3c1d264bdd66980b995218a22a9088249fd0fe63a3cce766c3a6d0
+- Checksum sesudah: 1f1af4f04a3c1d264bdd66980b995218a22a9088249fd0fe63a3cce766c3a6d0
+- Status integritas: TIDAK BERUBAH
+
+[2] CONTROL TEST TANPA READ-ONLY
+File uji: /tmp/laporan_kontrol_rania.txt
+Mount:
+-v /tmp/laporan_kontrol_rania.txt:/data/laporan.txt
+
+Hasil:
+- Container berhasil menulis ke file.
+- Exit code penulisan: 0
+- Checksum sebelum: 1f1af4f04a3c1d264bdd66980b995218a22a9088249fd0fe63a3cce766c3a6d0
+- Checksum sesudah: b89342167efaa088bc46bfb97b62b86690d8b98b7e99061c9cce850e46fe92f6
+- Status integritas: BERUBAH
+
+KESIMPULAN
+Mount read-only berhasil mencegah container mengubah
+laporan backup. Control test tanpa read-only membuktikan
+bahwa penulisan dapat dilakukan jika proteksi dilepas.
+======================================
