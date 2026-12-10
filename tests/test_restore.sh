@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/test_restore.sh  (pemilik: Naufal)
-# Menjalankan TC-R1..R6 untuk scripts/restore.sh dan mencetak LULUS/GAGAL.
+# Menjalankan TC-R1..R8 untuk scripts/restore.sh dan mencetak LULUS/GAGAL.
 # Exit 0 hanya jika tidak ada yang GAGAL.
 set -uo pipefail
 
@@ -22,7 +22,7 @@ kosong() { [ -z "$(ls -A "$1" 2>/dev/null)" ]; }
 # jalankan <id> <exit_diharapkan> <perintah...> : hasil stdout di $OUT/stdout.txt
 jalankan() {
   local id=$1 want=$2; shift 2
-  "$@" >"$OUT/stdout.txt" 2>"$OUT/stderr.txt"; local got=$?
+  bash "$@" >"$OUT/stdout.txt" 2>"$OUT/stderr.txt"; local got=$?
   if [ "$got" -eq "$want" ]; then lulus "$id (exit $got)"; else gagal "$id (harap exit $want, dapat $got)"; fi
 }
 
