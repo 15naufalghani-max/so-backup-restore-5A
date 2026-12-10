@@ -1,0 +1,20 @@
+=== PENGAMATAN BEBAN CPU & MEMORI (BACKUP & RESTORE) ===
+Lingkungan: Ubuntu 26.04.1 LTS | Kernel: 6.18.58.1-microsoft-standard-WSL2
+
+--- [1] BEBAN KECIL (1 MB) : ARCHIVE ---
+2026-12-10 21:23:47 [archive] OK: arsip=/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz checksum=/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz.sha256
+/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz
+Elapsed: 0:00.07 | User CPU: 0.04s | Sys CPU: 0.02s | CPU%: 93% | Max RSS Mem: 8688 KB
+--- [2] BEBAN KECIL (1 MB) : RESTORE ---
+[INFO] restore OK: /tmp/uji_beban/arsip/backup_20261210_212347.tar.gz -> /tmp/uji_beban/restore/restore_20261210_212347_2287
+/tmp/uji_beban/restore/restore_20261210_212347_2287
+Elapsed: 0:00.07 | User CPU: 0.02s | Sys CPU: 0.03s | CPU%: 81% | Max RSS Mem: 8520 KB
+
+--- [3] BEBAN SEDANG (25 MB) : ARCHIVE ---
+2026-12-10 21:23:48 [archive] OK: arsip=/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz checksum=/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz.sha256
+/tmp/uji_beban/arsip/backup_20261210_212347.tar.gz
+Elapsed: 0:00.74 | User CPU: 0.67s | Sys CPU: 0.10s | CPU%: 105% | Max RSS Mem: 8580 KB
+--- [4] BEBAN SEDANG (25 MB) : RESTORE ---
+[INFO] restore OK: /tmp/uji_beban/arsip/backup_20261210_212347.tar.gz -> /tmp/uji_beban/restore/restore_20261210_212348_2328
+/tmp/uji_beban/restore/restore_20261210_212348_2328
+Elapsed: 0:00.25 | User CPU: 0.16s | Sys CPU: 0.13s | CPU%: 116% | Max RSS Mem: 8808 KB
