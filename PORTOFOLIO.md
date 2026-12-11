@@ -52,7 +52,7 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 **Kendala dan perbaikan:** Saat memindahkan file dari Windows ke WSL, muncul file Zone.Identifier dan .save yang ikut terdeteksi Git. Saya tambahkan *:Zone.Identifier dan data/ ke .gitignore agar tidak ter-commit, lalu memeriksa git status dan git diff --stat sebelum commit.
 
-**Tautan:** fork `<URL fork Adiva>` | branch `feat/validasi` | commit `8588f84`, `<hash finalisasi>`
+**Tautan:** fork `https://github.com/adivamayy/so-backup-restore-5A-adiva` | branch `feat/validasi` | commit `8588f84`, `<hash finalisasi>`
 
 ---
 
