@@ -14,7 +14,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 
 | Anggota | NIM | Komponen | Commit | Fork pribadi |
 |---|---|---|---|---|
-| Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `<hash commit finalisasi>` | `<URL fork Adiva>` |
+| Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `432b9e0` | `https://github.com/adivamayy/so-backup-restore-5A-adiva` |
 | Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4` | `<URL fork Nafis>` |
 | Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` | `<URL fork Khansa>` |
 | Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
@@ -52,7 +52,7 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 **Kendala dan perbaikan:** Saat memindahkan file dari Windows ke WSL, muncul file Zone.Identifier dan .save yang ikut terdeteksi Git. Saya tambahkan *:Zone.Identifier dan data/ ke .gitignore agar tidak ter-commit, lalu memeriksa git status dan git diff --stat sebelum commit.
 
-**Tautan:** fork `https://github.com/adivamayy/so-backup-restore-5A-adiva` | branch `feat/validasi` | commit `8588f84`, `<hash finalisasi>`
+**Tautan:** repo pribadi `https://github.com/adivamayy/so-backup-restore-5A-adiva` | branch feat/validasi dan fix/test-validasi| commit `8588f84`, `432b9e0`
 
 ---
 
