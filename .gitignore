@@ -15,3 +15,5 @@ logs/*.log
 
 # Hasil laporan runtime
 output/
+*:Zone.Identifier
+data/
