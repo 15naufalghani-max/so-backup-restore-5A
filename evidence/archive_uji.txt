@@ -1,13 +1,58 @@
-$ ./scripts/archive.sh /tmp/sumber_uji /tmp/tujuan_uji
-2026-11-23 23:03:13 [archive] OK: arsip=/tmp/tujuan_uji/backup_20261123_230313.tar.gz checksum=/tmp/tujuan_uji/backup_20261123_230313.tar.gz.sha256
-/tmp/tujuan_uji/backup_20261123_230313.tar.gz
-exit: 0
+==============================================
+PENGUJIAN OTOMATIS scripts/archive.sh (NAFIS)
+Waktu: 2026-12-11 10:47:15 WIB
+==============================================
 
-$ ./scripts/archive.sh /tmp/tidak_ada /tmp/tujuan_uji
-2026-11-23 23:03:13 [archive] GAGAL: sumber tidak tersedia/tidak terbaca: /tmp/tidak_ada
-exit: 2
+=== TC-A1 [Positif - Buat arsip valid] (harapan exit 0) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/dokumen_uji /tmp/tmp.qB2AuGnL63/tujuan_ok
+2026-12-11 10:47:15 [archive] OK: arsip=/tmp/tmp.qB2AuGnL63/tujuan_ok/backup_20261211_104715.tar.gz checksum=/tmp/tmp.qB2AuGnL63/tujuan_ok/backup_20261211_104715.tar.gz.sha256
+/tmp/tmp.qB2AuGnL63/tujuan_ok/backup_20261211_104715.tar.gz
+Exit status: 0
+LULUS : TC-A1 [Positif - Buat arsip valid] exit status sesuai (0)
+LULUS : TC-A1 arsip & checksum terbentuk, tidak ada .partial tersisa
+--- Daftar isi arsip (tar -tzf) ---
+dokumen_uji/
+dokumen_uji/laporan bulanan.txt
+dokumen_uji/a.txt
+dokumen_uji/sub/
+dokumen_uji/sub/catatan.txt
+LULUS : TC-A1 isi arsip sesuai sumber dan memakai path relatif
+--- Verifikasi checksum (sha256sum -c) ---
+backup_20261211_104715.tar.gz: OK
+LULUS : TC-A1 verifikasi sha256sum -c berhasil (OK)
 
-$ ./scripts/archive.sh /tmp/sumber_uji /tmp/tidak_ada
-2026-11-23 23:03:14 [archive] GAGAL: tujuan tidak dapat ditulis: /tmp/tidak_ada
-exit: 3
+=== TC-A2 [Negatif - Tujuan read-only] (harapan exit 3) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/dokumen_uji /tmp/tmp.qB2AuGnL63/tujuan_readonly
+2026-12-11 10:47:15 [archive] GAGAL: tujuan tidak tersedia atau tidak dapat ditulis: /tmp/tmp.qB2AuGnL63/tujuan_readonly
+Exit status: 3
+LULUS : TC-A2 [Negatif - Tujuan read-only] exit status sesuai (3)
+LULUS : TC-A2 direktori tujuan tetap bersih (tidak ada file sisa)
 
+=== TC-A3 [Negatif - Tujuan tidak tersedia] (harapan exit 3) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/dokumen_uji /tmp/tmp.qB2AuGnL63/tujuan_tidak_ada
+2026-12-11 10:47:15 [archive] GAGAL: tujuan tidak tersedia atau tidak dapat ditulis: /tmp/tmp.qB2AuGnL63/tujuan_tidak_ada
+Exit status: 3
+LULUS : TC-A3 [Negatif - Tujuan tidak tersedia] exit status sesuai (3)
+
+=== TC-A4 [Negatif - Sumber tidak tersedia] (harapan exit 2) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/sumber_tidak_ada /tmp/tmp.qB2AuGnL63/tujuan_ok
+2026-12-11 10:47:15 [archive] GAGAL: sumber tidak tersedia atau tidak dapat dibaca: /tmp/tmp.qB2AuGnL63/sumber_tidak_ada
+Exit status: 2
+LULUS : TC-A4 [Negatif - Sumber tidak tersedia] exit status sesuai (2)
+
+=== TC-A5 [Negatif - Tujuan di dalam sumber] (harapan exit 3) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/dokumen_uji /tmp/tmp.qB2AuGnL63/dokumen_uji/sub
+2026-12-11 10:47:15 [archive] GAGAL: direktori tujuan tidak boleh sama dengan atau berada di dalam sumber (/tmp/tmp.qB2AuGnL63/dokumen_uji/sub)
+Exit status: 3
+LULUS : TC-A5 [Negatif - Tujuan di dalam sumber] exit status sesuai (3)
+LULUS : TC-A5 tidak ada arsip rekursif terbentuk di dalam sumber
+
+=== TC-A6 [Negatif - Parameter kurang] (harapan exit 1) ===
+$ bash /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.qB2AuGnL63/dokumen_uji
+Pemakaian: /mnt/c/users/nafisr/documents/github/projek so/so-backup-restore-5A/scripts/archive.sh <direktori_sumber> <direktori_tujuan>
+Exit status: 1
+LULUS : TC-A6 [Negatif - Parameter kurang] exit status sesuai (1)
+
+==============================================
+RINGKASAN: 11 lulus, 0 gagal, 0 dilewati
+==============================================

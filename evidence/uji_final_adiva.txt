@@ -1,0 +1,128 @@
+=== UJI AKHIR PROYEK 5A ===
+Waktu     : 2026-12-11 17:51:35 WIB
+Pengguna  : adivamay (uid=1000)
+Kernel    : 6.6.114.1-microsoft-standard-WSL2
+Commit    : c090e16
+
+--- [1] Validasi sumber (Adiva)
+== Pengujian validate_input.sh ==
+LULUS : V-1 (+) sumber valid dan berisi (exit 0)
+LULUS : V-2 (-) sumber tidak ada (exit 2)
+LULUS : V-3 (-) sumber kosong (exit 2)
+LULUS : V-4 (-) tanpa parameter (exit 2)
+LULUS : V-6 (-) sumber bukan direktori (exit 2)
+LULUS : V-7 (-) parameter berlebih (2 argumen) (exit 2)
+LEWAT : V-5 (butuh akun non-root 'penguji' dan sudo tanpa password; lihat evidence/mhs1_akun_berbeda.txt)
+LULUS : V-8 log mencatat INFO (sukses) dan ERROR (gagal)
+== RINGKASAN: 7 lulus, 0 gagal, 1 dilewati ==
+--- exit suite: 0
+
+--- [2] Arsip (Nafis)
+==============================================
+PENGUJIAN OTOMATIS scripts/archive.sh (NAFIS)
+Waktu: 2026-12-11 17:51:36 WIB
+==============================================
+
+=== TC-A1 [Positif - Buat arsip valid] (harapan exit 0) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/dokumen_uji /tmp/tmp.ZGP3Ok1XPa/tujuan_ok
+2026-12-11 17:51:36 [archive] OK: arsip=/tmp/tmp.ZGP3Ok1XPa/tujuan_ok/backup_20261211_175136.tar.gz checksum=/tmp/tmp.ZGP3Ok1XPa/tujuan_ok/backup_20261211_175136.tar.gz.sha256
+/tmp/tmp.ZGP3Ok1XPa/tujuan_ok/backup_20261211_175136.tar.gz
+Exit status: 0
+LULUS : TC-A1 [Positif - Buat arsip valid] exit status sesuai (0)
+LULUS : TC-A1 arsip & checksum terbentuk, tidak ada .partial tersisa
+--- Daftar isi arsip (tar -tzf) ---
+dokumen_uji/
+dokumen_uji/laporan bulanan.txt
+dokumen_uji/a.txt
+dokumen_uji/sub/
+dokumen_uji/sub/catatan.txt
+LULUS : TC-A1 isi arsip sesuai sumber dan memakai path relatif
+--- Verifikasi checksum (sha256sum -c) ---
+backup_20261211_175136.tar.gz: OK
+LULUS : TC-A1 verifikasi sha256sum -c berhasil (OK)
+
+=== TC-A2 [Negatif - Tujuan read-only] (harapan exit 3) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/dokumen_uji /tmp/tmp.ZGP3Ok1XPa/tujuan_readonly
+2026-12-11 17:51:36 [archive] GAGAL: tujuan tidak tersedia atau tidak dapat ditulis: /tmp/tmp.ZGP3Ok1XPa/tujuan_readonly
+Exit status: 3
+LULUS : TC-A2 [Negatif - Tujuan read-only] exit status sesuai (3)
+LULUS : TC-A2 direktori tujuan tetap bersih (tidak ada file sisa)
+
+=== TC-A3 [Negatif - Tujuan tidak tersedia] (harapan exit 3) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/dokumen_uji /tmp/tmp.ZGP3Ok1XPa/tujuan_tidak_ada
+2026-12-11 17:51:36 [archive] GAGAL: tujuan tidak tersedia atau tidak dapat ditulis: /tmp/tmp.ZGP3Ok1XPa/tujuan_tidak_ada
+Exit status: 3
+LULUS : TC-A3 [Negatif - Tujuan tidak tersedia] exit status sesuai (3)
+
+=== TC-A4 [Negatif - Sumber tidak tersedia] (harapan exit 2) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/sumber_tidak_ada /tmp/tmp.ZGP3Ok1XPa/tujuan_ok
+2026-12-11 17:51:36 [archive] GAGAL: sumber tidak tersedia atau tidak dapat dibaca: /tmp/tmp.ZGP3Ok1XPa/sumber_tidak_ada
+Exit status: 2
+LULUS : TC-A4 [Negatif - Sumber tidak tersedia] exit status sesuai (2)
+
+=== TC-A5 [Negatif - Tujuan di dalam sumber] (harapan exit 3) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/dokumen_uji /tmp/tmp.ZGP3Ok1XPa/dokumen_uji/sub
+2026-12-11 17:51:36 [archive] GAGAL: direktori tujuan tidak boleh sama dengan atau berada di dalam sumber (/tmp/tmp.ZGP3Ok1XPa/dokumen_uji/sub)
+Exit status: 3
+LULUS : TC-A5 [Negatif - Tujuan di dalam sumber] exit status sesuai (3)
+LULUS : TC-A5 tidak ada arsip rekursif terbentuk di dalam sumber
+
+=== TC-A6 [Negatif - Parameter kurang] (harapan exit 1) ===
+$ bash /home/adivamay/so-backup-restore-5A/scripts/archive.sh /tmp/tmp.ZGP3Ok1XPa/dokumen_uji
+Pemakaian: /home/adivamay/so-backup-restore-5A/scripts/archive.sh <direktori_sumber> <direktori_tujuan>
+Exit status: 1
+LULUS : TC-A6 [Negatif - Parameter kurang] exit status sesuai (1)
+
+==============================================
+RINGKASAN: 11 lulus, 0 gagal, 0 dilewati
+==============================================
+--- exit suite: 0
+
+--- [3] Verifikasi checksum (Khansa)
+Arsip: /tmp/tmp.2oXqFIybtD/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+BERHASIL: Integritas arsip telah diverifikasi.
+HASIL: OK
+PENGUJIAN POSITIF: LULUS (exit 0)
+Arsip: /tmp/tmp.2oXqFIybtD/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          6adbffc8e289a348994eb2dd84bf691fd5a4868ee42c3c06697a00f575b83197
+HASIL: GAGAL
+PENGUJIAN NEGATIF: LULUS (exit 4)
+SEMUA PENGUJIAN BERHASIL
+--- exit suite: 0
+
+--- [4] Restore (Naufal)
+LULUS  TC-R1 (exit 0)
+LULUS  TC-R1 isi hasil restore identik dengan sumber (diff -r)
+LULUS  TC-R2 (exit 5)
+LULUS  TC-R2 tujuan bersih (tidak ada hasil palsu/sisa)
+LULUS  TC-R3 (exit 5)
+LULUS  TC-R3 tujuan bersih (tidak ada hasil palsu/sisa)
+LULUS  TC-R4 (exit 5)
+LULUS  TC-R4 tujuan bersih (tidak ada hasil palsu/sisa)
+LULUS  TC-R5a (exit 2)
+LULUS  TC-R5b (exit 2)
+LULUS  TC-R7 (exit 5)
+LULUS  TC-R7 ditolak karena path berbahaya, tujuan bersih
+LULUS  TC-R8 (exit 0)
+LULUS  TC-R8 hasil restore dari arsip archive.sh identik dengan sumber
+LULUS  TC-R6 (exit 3)
+---- ringkasan: 15 lulus, 0 gagal, 0 dilewati
+--- exit suite: 0
+
+--- [5] Backup + lock (Rania)
+PASS: Backup berhasil (exit code 0)
+PASS: Sumber tidak valid (exit code 2)
+PASS: Tujuan tidak valid (exit code 3)
+PASS: Parameter kosong (exit code 1)
+PASS: Backup bersamaan (first=0, second=6)
+
+HASIL PENGUJIAN
+PASS: 5
+FAIL: 0
+SEMUA PENGUJIAN BERHASIL.
+--- exit suite: 0
+
+=== RINGKASAN: 5 suite lulus, 0 gagal dari 5 ===
